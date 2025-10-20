@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Karbon (C) — Spesifikasi Interaktif</title>
+  <style>
+    :root{--bg:#0f1724;--card:#0b1220;--accent:#16a34a;--muted:#94a3b8;--glass:rgba(255,255,255,0.04)}
+    *{box-sizing:border-box;font-family:system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial}
+    body{margin:0;background:linear-gradient(180deg,#071029 0%, #08162a 60%);color:#e6eef8;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+    .wrap{width:100%;max-width:980px}
+    header{display:flex;align-items:center;gap:16px;margin-bottom:18px}
+    .logo{width:76px;height:76px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#06b6d4);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:22px;color:white;box-shadow:0 8px 30px rgba(2,6,23,0.6)}
+    h1{font-size:20px;margin:0}
+    p.lead{margin:0;color:var(--muted);font-size:13px}
+
+    .grid{display:grid;grid-template-columns:360px 1fr;gap:18px}
+    .card{background:linear-gradient(180deg,var(--card),#071427);padding:16px;border-radius:12px;box-shadow:0 6px 20px rgba(2,6,23,0.6);border:1px solid rgba(255,255,255,0.03)}
+
+    /* left column: atom visual */
+    .atom-wrap{display:flex;flex-direction:column;gap:14px}
+    .atom-visual{height:320px;background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);border-radius:10px;display:flex;align-items:center;justify-content:center;position:relative}
+    svg{max-width:92%;max-height:92%}
+    .nucleus{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center}
+    .nucleus h2{margin:0;font-size:28px}
+    .nucleus p{margin:0;color:var(--muted);font-size:12px}
+
+    .stats{display:flex;gap:8px;flex-wrap:wrap}
+    .stat{background:var(--glass);padding:8px 10px;border-radius:8px;font-size:13px;color:var(--muted);flex:1}
+
+    /* right column */
+    .props h3{margin:0 0 8px 0}
+    dl{display:grid;grid-template-columns:160px 1fr;row-gap:8px;column-gap:12px}
+    dt{color:var(--muted);font-size:13px}
+    dd{margin:0;font-weight:600}
+
+    .radar{margin-top:12px}
+    .legend{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+    .legend span{font-size:13px;color:var(--muted)}
+
+    /* interactive buttons */
+    .row{display:flex;gap:8px;margin-top:12px}
+    button{background:transparent;border:1px solid rgba(255,255,255,0.06);color:inherit;padding:8px 10px;border-radius:8px;cursor:pointer}
+    button.primary{background:linear-gradient(90deg,var(--accent),#06b6d4);border:none;color:#042018}
+
+    footer{margin-top:12px;text-align:right;color:var(--muted);font-size:13px}
+
+    /* responsive */
+    @media (max-width:880px){.grid{grid-template-columns:1fr;}.atom-visual{height:260px}}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <div class="logo">C</div>
+      <div>
+        <h1>Karbon — Unsur Atom (C)</h1>
+        <p class="lead">Nomor atom, konfigurasi elektron, dan sifat periodik — halaman ini interaktif dan bekerja offline.</p>
+      </div>
+    </header>
+
+    <div class="grid">
+      <section class="card atom-wrap">
+        <div class="atom-visual" aria-hidden="true">
+          <!-- SVG electron shells for Carbon: 2 shells (2,4) -->
+          <svg viewBox="0 0 300 300" role="img" aria-label="Model atom karbon">
+            <defs>
+              <radialGradient id="g1" cx="50%" cy="40%">
+                <stop offset="0%" stop-color="#fff" stop-opacity="0.9"/>
+                <stop offset="100%" stop-color="#ddf" stop-opacity="0.05"/>
+              </radialGradient>
+            </defs>
+            <rect width="100%" height="100%" rx="12" ry="12" fill="url(#g1)" opacity="0.06"/>
+            <!-- shells -->
+            <g transform="translate(150,150)">
+              <circle r="28" fill="#0b1220" stroke="#164e38" stroke-width="2" />
+              <circle r="70" fill="none" stroke="#234c5a" stroke-dasharray="2 6" stroke-width="1.2" />
+              <circle r="110" fill="none" stroke="#234c5a" stroke-dasharray="2 6" stroke-width="1.2" />
+              <!-- electrons: 1s2 -> 2 electrons close to nucleus -->
+              <g id="electrons">
+                <!-- 2 electrons inner shell -->
+                <circle cx="-18" cy="0" r="6" fill="#16a34a" stroke="#042018" stroke-width="1" />
+                <circle cx="18" cy="0" r="6" fill="#16a34a" stroke="#042018" stroke-width="1" />
+                <!-- 4 electrons outer shell (2s2 2p2) -->
+                <circle cx="-70" cy="-10" r="6" fill="#06b6d4" stroke="#02292f" stroke-width="1" />
+                <circle cx="-10" cy="-100" r="6" fill="#06b6d4" stroke="#02292f" stroke-width="1" />
+                <circle cx="70" cy="10" r="6" fill="#06b6d4" stroke="#02292f" stroke-width="1" />
+                <circle cx="10" cy="100" r="6" fill="#06b6d4" stroke="#02292f" stroke-width="1" />
+              </g>
+            </g>
+          </svg>
+
+          <div class="nucleus">
+            <h2>12</h2>
+            <p>Z = 6 · C</p>
+          </div>
+        </div>
+
+        <div class="stats">
+          <div class="stat">Simbol: <strong>C</strong></div>
+          <div class="stat">Nomor Atom (Z): <strong>6</strong></div>
+          <div class="stat">Massa (A): <strong>12.01</strong></div>
+          <div class="stat">Konfigurasi: <strong>1s² 2s² 2p²</strong></div>
+        </div>
+
+        <div class="row">
+          <button id="btn-copy">Salin ringkasan</button>
+          <button class="primary" id="btn-download">Unduh HTML</button>
+        </div>
+      </section>
+
+      <aside class="card props">
+        <h3>Spesifikasi & Sifat Periodik</h3>
+        <dl>
+          <dt>Golongan</dt><dd>14 (Karbon group)</dd>
+          <dt>Periode</dt><dd>2</dd>
+          <dt>Sifat</dt><dd>Non-logam</dd>
+          <dt>Jari-jari atom (kovenan)</dt><dd><span id="radius">70</span> pm</dd>
+          <dt>Energi Ionisasi</dt><dd><span id="ion">11.26</span> eV</dd>
+          <dt>Afinitas Elektron</dt><dd><span id="aff">1.262</span> eV</dd>
+          <dt>Keelektronegatifan</dt><dd><span id="en">2.55</span> (Pauling)</dd>
+        </dl>
+
+        <div class="radar">
+          <svg id="radar" viewBox="0 0 260 160" width="100%" height="140" aria-hidden="true">
+            <!-- simple radial bars for visual comparison -->
+            <g transform="translate(20,20)">
+              <text x="0" y="10" font-size="12" fill="#94a3b8">Perbandingan Sifat (0-100)</text>
+              <!-- bars labels -->
+              <g id="bars" transform="translate(0,30)">
+                <g transform="translate(0,0)"><text x="0" y="12" font-size="11" fill="#94a3b8">Jari (pm)</text><rect x="80" y="0" width="120" height="12" rx="6" fill="#08323a"/></g>
+                <g transform="translate(0,24)"><text x="0" y="12" font-size="11" fill="#94a3b8">Energi I.</text><rect x="80" y="0" width="120" height="12" rx="6" fill="#08323a"/></g>
+                <g transform="translate(0,48)"><text x="0" y="12" font-size="11" fill="#94a3b8">Afinitas</text><rect x="80" y="0" width="120" height="12" rx="6" fill="#08323a"/></g>
+                <g transform="translate(0,72)"><text x="0" y="12" font-size="11" fill="#94a3b8">Keelekt.</text><rect x="80" y="0" width="120" height="12" rx="6" fill="#08323a"/></g>
+              </g>
+            </g>
+          </svg>
+        </div>
+
+        <div class="legend">
+          <span>Skala di-normalisasi untuk visual.</span>
+          <span style="margin-left:auto;color:var(--muted)">Sumber: data umum periodik</span>
+        </div>
+
+        <footer>
+          <small>Interaktif — tekan "Unduh HTML" untuk menyimpan halaman ini sebagai file lokal.</small>
+        </footer>
+      </aside>
+    </div>
+  </main>
+
+  <script>
+    // data for Carbon
+    const data = {
+      name: 'Karbon', symbol: 'C', Z:6, A:12.01,
+      config: '1s² 2s² 2p²', group:14, period:2,
+      properties: {type:'Non-logam', radius:70, ionization:11.26, affinity:1.262, electronegativity:2.55}
+    };
+
+    // fill DOM
+    document.getElementById('radius').textContent = data.properties.radius;
+    document.getElementById('ion').textContent = data.properties.ionization;
+    document.getElementById('aff').textContent = data.properties.affinity;
+    document.getElementById('en').textContent = data.properties.electronegativity;
+
+    // render bars (normalize to 100 for visual)
+    function renderBars(){
+      const r = data.properties.radius; // 70pm -> invert scale (smaller radius = stronger)
+      const ion = data.properties.ionization; // 11.26 eV
+      const aff = data.properties.affinity; // 1.262 eV
+      const en = data.properties.electronegativity; // 2.55
+
+      // Normalize roughly into 0-100 for each property for comparison
+      const normRadius = Math.max(0, Math.min(100, Math.round((150 - r) * 0.8)));
+      const normIon = Math.max(0, Math.min(100, Math.round(ion * 8)));
+      const normAff = Math.max(0, Math.min(100, Math.round(aff * 40)));
+      const normEn = Math.max(0, Math.min(100, Math.round(en * 40)));
+
+      const svg = document.getElementById('radar');
+      const ns = 'http://www.w3.org/2000/svg';
+      // remove old dynamic bars
+      Array.from(svg.querySelectorAll('.bar-fill')).forEach(n=>n.remove());
+      // create each filled rect at appropriate width (max 120)
+      const maxW = 120;
+      const group = svg.querySelector('#bars');
+      const values = [normRadius, normIon, normAff, normEn];
+      for(let i=0;i<4;i++){
+        const w = Math.round(maxW*(values[i]/100));
+        const rect = document.createElementNS(ns,'rect');
+        rect.setAttribute('x',80);
+        rect.setAttribute('y',i*24);
+        rect.setAttribute('width',w);
+        rect.setAttribute('height',12);
+        rect.setAttribute('rx',6);
+        rect.setAttribute('class','bar-fill');
+        rect.setAttribute('fill', i===0 ? '#16a34a' : i===1 ? '#06b6d4' : i===2 ? '#60a5fa' : '#f59e0b');
+        group.appendChild(rect);
+      }
+    }
+    renderBars();
+
+    // Copy summary
+    document.getElementById('btn-copy').addEventListener('click', async ()=>{
+      const txt = `Unsur: ${data.name} (${data.symbol})\nA = ${data.A}\nZ = ${data.Z}\nKonfigurasi elektron = ${data.config}\nGolongan = ${data.group}\nPeriode = ${data.period}\n\nSifat:\n- ${data.properties.type}\n- Jari-jari atom: ${data.properties.radius} pm\n- Energi ionisasi: ${data.properties.ionization} eV\n- Afinitas elektron: ${data.properties.affinity} eV\n- Keelektronegatifan: ${data.properties.electronegativity} (Pauling)`;
+      try{ await navigator.clipboard.writeText(txt); alert('Ringkasan disalin ke clipboard.'); } catch(e){ prompt('Salin manual teks berikut:', txt); }
+    });
+
+    // Download HTML
+    document.getElementById('btn-download').addEventListener('click', ()=>{
+      const html = '<!doctype html>\n' + document.documentElement.outerHTML;
+      const blob = new Blob([html],{type:'text/html'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'karbon-interaktif.html'; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+    });
+
+  </script>
+</body>
+</html>
